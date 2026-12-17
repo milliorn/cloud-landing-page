@@ -39,6 +39,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # PRs can merge against a stale main, so check the merged result here
+      # too. A failure stops the deploy and shows up as a red run on main.
+      - name: Type check
+        run: npm run tsc:build
+
       # react-scripts reads the `homepage` field in package.json to set the
       # /cloud-landing-page/ base path for asset URLs.
       - name: Build
