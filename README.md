@@ -530,6 +530,8 @@ This project deploys to **GitHub Pages** with GitHub Actions. There is no manual
 2. Uploads `build/` as a Pages artifact with `actions/upload-pages-artifact`.
 3. Publishes it with `actions/deploy-pages`. The live site at `https://milliorn.github.io/cloud-landing-page/` updates within a minute or two.
 
+Dependabot PRs merged by the automerge workflow are an exception: GitHub doesn't start workflows from pushes made with `GITHUB_TOKEN`, so `automerge.yml` waits for each merge and then dispatches `deploy.yml` itself.
+
 To redeploy without a new commit, run the workflow manually from the **Actions** tab (**Deploy to GitHub Pages → Run workflow**), or with `gh workflow run deploy.yml`.
 
 The repository's **Settings → Pages → Build and deployment → Source** must be set to **GitHub Actions**.
@@ -584,6 +586,8 @@ Dependabot scans both npm packages and GitHub Actions dependencies monthly. Majo
 | null / empty update type         | Creates a `dependabot-update-type-null` label, closes the PR, and posts a comment                 |
 
 This keeps the `main` branch current with low-risk dependency updates without requiring manual intervention for every patch release.
+
+After approving, a second job (`deploy-after-merge`) waits for the auto-merge to land and then dispatches `deploy.yml`, so automerged updates reach the live site too.
 
 ---
 
