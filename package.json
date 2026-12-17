@@ -19,16 +19,13 @@
     "@types/react-scroll": "^1.8.10",
     "ajv": "^8.20.0",
     "autoprefixer": "^10.7.1",
-    "gh-pages": "^6.3.0",
     "postcss": "^8.5.35",
     "postcss-loader": "^8.2.2",
     "typescript": "^5.9.3"
   },
   "scripts": {
     "build": "react-scripts build",
-    "deploy": "gh-pages -d build",
     "eject": "react-scripts eject",
-    "predeploy": "npm run build",
     "start": "react-scripts start",
     "test": "react-scripts test",
     "tsc:build": "tsc -p .",
