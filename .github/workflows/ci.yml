@@ -4,24 +4,15 @@
 # release that breaks the CRA build would otherwise merge unchecked. Add this
 # workflow's job as a required status check (alongside merge-gatekeeper) so
 # that no longer happens.
-#
-# Also runs on main after merges, since branches don't have to be up to date
-# to merge. Dependabot merges push via GITHUB_TOKEN, which doesn't trigger
-# `on: push`, so automerge.yml dispatches this workflow after those.
 name: CI
 
 on:
   pull_request:
     branches: ["main"]
-  push:
-    branches: ["main"]
-  workflow_dispatch:
 
-# PR runs cancel older runs of the same PR. Other runs are grouped per commit,
-# so nothing cancels them and every merge to main gets built.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 permissions:
   contents: read

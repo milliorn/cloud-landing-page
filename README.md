@@ -526,7 +526,7 @@ This project deploys to **GitHub Pages** with GitHub Actions. There is no manual
 
 `.github/workflows/deploy.yml` runs on every push to `main`:
 
-1. Installs dependencies and runs `npm run build` to produce the optimized production bundle in `build/`.
+1. Installs dependencies, type-checks with `npm run tsc:build`, and runs `npm run build` to produce the optimized production bundle in `build/`. PRs don't have to be up to date with `main` to merge, so this also catches breakage from the merged result; a failure stops the deploy.
 2. Uploads `build/` as a Pages artifact with `actions/upload-pages-artifact`.
 3. Publishes it with `actions/deploy-pages`. The live site at `https://milliorn.github.io/cloud-landing-page/` updates within a minute or two.
 
@@ -587,7 +587,7 @@ Dependabot scans both npm packages and GitHub Actions dependencies monthly. Majo
 
 This keeps the `main` branch current with low-risk dependency updates without requiring manual intervention for every patch release.
 
-After approving, a second job (`dispatch-after-merge`) waits for the auto-merge to land and then dispatches `ci.yml` and `deploy.yml`, so automerged updates get built on `main` and reach the live site too.
+After approving, a second job (`deploy-after-merge`) waits for the auto-merge to land and then dispatches `deploy.yml`, so automerged updates reach the live site too.
 
 ---
 
