@@ -91,10 +91,12 @@ jobs:
           for _ in $(seq 1 80); do
             state=$(gh pr view "$PR_URL" --json state -q .state)
             if [[ "$state" == "MERGED" ]]; then
-              gh workflow run ci.yml --ref main
-              gh workflow run deploy.yml --ref main
-              echo "Merged; dispatched ci.yml and deploy.yml."
-              exit 0
+              # Dispatch each independently so one failing doesn't skip the other.
+              failed=0
+              for wf in deploy.yml ci.yml; do
+                gh workflow run "$wf" --ref main || { echo "::error::Failed to dispatch $wf"; failed=1; }
+              done
+              exit "$failed"
             fi
             if [[ "$state" == "CLOSED" ]]; then
               echo "PR closed without merging; nothing to deploy."

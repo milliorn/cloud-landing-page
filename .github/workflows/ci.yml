@@ -17,10 +17,10 @@ on:
     branches: ["main"]
   workflow_dispatch:
 
-# PR runs cancel older runs of the same PR; runs on main queue so each merge
-# gets built.
+# PR runs cancel older runs of the same PR. Other runs are grouped per commit,
+# so nothing cancels them and every merge to main gets built.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
