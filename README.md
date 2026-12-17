@@ -587,7 +587,7 @@ Dependabot scans both npm packages and GitHub Actions dependencies monthly. Majo
 
 This keeps the `main` branch current with low-risk dependency updates without requiring manual intervention for every patch release.
 
-After approving, a second job (`deploy-after-merge`) waits for the auto-merge to land and then dispatches `deploy.yml`, so automerged updates reach the live site too.
+After approving, a second job (`dispatch-after-merge`) waits for the auto-merge to land and then dispatches `ci.yml` and `deploy.yml`, so automerged updates get built on `main` and reach the live site too.
 
 ---
 
