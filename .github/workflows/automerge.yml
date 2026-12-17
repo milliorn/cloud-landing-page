@@ -70,10 +70,10 @@ jobs:
       action: ${{ steps.decision.outputs.action }}
 
   # The auto-merge above lands on main as github-actions[bot] via GITHUB_TOKEN,
-  # and GitHub never starts workflows from GITHUB_TOKEN pushes, so deploy.yml's
-  # `on: push` doesn't fire. workflow_dispatch is the documented exception, so
-  # wait for the merge and dispatch the deploy explicitly.
-  deploy-after-merge:
+  # and GitHub never starts workflows from GITHUB_TOKEN pushes, so the
+  # `on: push` triggers in ci.yml and deploy.yml don't fire. workflow_dispatch
+  # is the documented exception, so wait for the merge and dispatch both.
+  dispatch-after-merge:
     needs: review-dependabot-pr
     if: needs.review-dependabot-pr.outputs.action == 'allow'
     runs-on: ubuntu-latest
@@ -86,13 +86,14 @@ jobs:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       GH_REPO: ${{ github.repository }}
     steps:
-      - name: Wait for merge, then dispatch deploy
+      - name: Wait for merge, then dispatch CI and deploy
         run: |
           for _ in $(seq 1 80); do
             state=$(gh pr view "$PR_URL" --json state -q .state)
             if [[ "$state" == "MERGED" ]]; then
+              gh workflow run ci.yml --ref main
               gh workflow run deploy.yml --ref main
-              echo "Merged; dispatched deploy.yml."
+              echo "Merged; dispatched ci.yml and deploy.yml."
               exit 0
             fi
             if [[ "$state" == "CLOSED" ]]; then
@@ -101,4 +102,4 @@ jobs:
             fi
             sleep 10
           done
-          echo "::notice::PR not merged within ~13 minutes (checks pending or failed); skipping deploy. Run deploy.yml manually once it merges."
+          echo "::notice::PR not merged within ~13 minutes (checks pending or failed); skipping. Run ci.yml and deploy.yml manually once it merges."
