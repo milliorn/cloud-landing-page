@@ -1,6 +1,9 @@
 # Builds the site and publishes it to GitHub Pages on every push to main, so
-# merged changes (including automerged Dependabot updates) go live without a
-# manual `npm run deploy`. Requires Settings -> Pages -> Source: "GitHub Actions".
+# merged changes go live without a manual deploy. Requires
+# Settings -> Pages -> Source: "GitHub Actions".
+#
+# Automerged Dependabot PRs land on main via GITHUB_TOKEN, which never triggers
+# `on: push`; automerge.yml dispatches this workflow after those merges instead.
 name: Deploy to GitHub Pages
 
 on:
