@@ -35,7 +35,7 @@ The page itself is simple: a single scrolling page with a navbar, hero, about, s
 
 ## Getting started
 
-Requires Node.js 18+ (CI uses the current LTS).
+Requires Node.js 20+ (CI uses the current LTS).
 
 ```bash
 git clone https://github.com/milliorn/cloud-landing-page.git
