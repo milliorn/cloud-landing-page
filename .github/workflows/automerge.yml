@@ -36,9 +36,10 @@ jobs:
         id: metadata
         uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
 
-      # Decide once: allow github_actions (any semver) or patch/minor updates;
-      # deny everything else. Major updates are filtered upstream by dependabot.yml,
-      # so deny is a safety net for anything unexpected that slips through.
+      # Decide once: allow github_actions (any semver, majors included on
+      # purpose) or patch/minor updates; deny everything else. npm majors are
+      # filtered upstream by dependabot.yml, so deny is a safety net for any
+      # npm major that slips through.
       - name: Decide
         id: decision
         run: |
