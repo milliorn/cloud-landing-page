@@ -1,6 +1,6 @@
 # Cloud Landing Page
 
-A production-ready, fully responsive landing page template built with **React 19**, **TypeScript**, and **Tailwind CSS 4**. This project is designed to serve as a polished starting point for marketing sites, SaaS products, or any cloud-oriented service that requires a professional web presence. It achieves a perfect Lighthouse performance score out of the box and is deployable to GitHub Pages with a single command.
+A production-ready, fully responsive landing page template built with **React 19**, **TypeScript**, and **Tailwind CSS 4**. This project is designed to serve as a polished starting point for marketing sites, SaaS products, or any cloud-oriented service that requires a professional web presence. It achieves a perfect Lighthouse performance score out of the box and deploys to GitHub Pages automatically on every push to `main`.
 
 ---
 
@@ -258,24 +258,6 @@ Compiles the application into an optimized static bundle in the `build/` directo
 - Image and asset optimization
 
 The `build/` directory is self-contained and can be served by any static file server or CDN.
-
-### `npm run predeploy`
-
-This script runs **automatically** before `npm run deploy`. It executes `npm run build` to ensure a fresh production build exists before deployment. You do not need to call this manually.
-
-### `npm run deploy`
-
-Deploys the contents of the `build/` directory to the `gh-pages` branch of the repository using the `gh-pages` npm package. GitHub Pages serves the site from that branch.
-
-Full deployment sequence:
-
-```bash
-npm run deploy
-# Internally runs: npm run predeploy && gh-pages -d build
-# Which runs:      npm run build    && gh-pages -d build
-```
-
-After the command completes, the live site at `https://milliorn.github.io/cloud-landing-page/` will reflect the new build within a few minutes.
 
 ### `npm test`
 
@@ -538,19 +520,21 @@ Components use class patterns such as `grid md:grid-cols-2` (single column on mo
 
 ## Deployment
 
-This project deploys to **GitHub Pages** using the `gh-pages` npm package. The deployment target is the `gh-pages` branch of this repository.
+This project deploys to **GitHub Pages** with GitHub Actions. There is no manual deploy step.
 
-### One-Command Deploy
+### Automatic Deploys
 
-```bash
-npm run deploy
-```
+`.github/workflows/deploy.yml` runs on every push to `main`:
 
-This single command:
+1. Installs dependencies and runs `npm run build` to produce the optimized production bundle in `build/`.
+2. Uploads `build/` as a Pages artifact with `actions/upload-pages-artifact`.
+3. Publishes it with `actions/deploy-pages`. The live site at `https://milliorn.github.io/cloud-landing-page/` updates within a minute or two.
 
-1. Runs `npm run build` (via the `predeploy` hook) to produce the optimized production bundle in `build/`.
-2. Pushes the contents of `build/` to the `gh-pages` branch using `gh-pages -d build`.
-3. GitHub Pages picks up the new commit on `gh-pages` and serves it at the configured URL.
+Dependabot PRs merged by the automerge workflow are an exception: GitHub doesn't start workflows from pushes made with `GITHUB_TOKEN`, so `automerge.yml` waits for each merge and then dispatches `deploy.yml` itself.
+
+To redeploy without a new commit, run the workflow manually from the **Actions** tab (**Deploy to GitHub Pages → Run workflow**), or with `gh workflow run deploy.yml`.
+
+The repository's **Settings → Pages → Build and deployment → Source** must be set to **GitHub Actions**.
 
 ### Homepage URL
 
@@ -560,10 +544,9 @@ The `homepage` field in `package.json` must match the GitHub Pages URL. The `rea
 
 To use a custom domain with GitHub Pages:
 
-1. Add a `CNAME` file to the `public/` directory containing your domain (e.g., `example.com`).
-2. Configure your DNS provider to point to GitHub's Pages servers.
-3. Enable the custom domain in the repository's **Settings → Pages** section.
-4. Update the `homepage` value in `package.json` to your custom domain.
+1. Configure your DNS provider to point to GitHub's Pages servers.
+2. Enable the custom domain in the repository's **Settings → Pages** section. With Actions-based deploys, this setting is the source of truth; a `CNAME` file in the build is not needed.
+3. Update the `homepage` value in `package.json` to your custom domain.
 
 ---
 
@@ -603,6 +586,8 @@ Dependabot scans both npm packages and GitHub Actions dependencies monthly. Majo
 | null / empty update type         | Creates a `dependabot-update-type-null` label, closes the PR, and posts a comment                 |
 
 This keeps the `main` branch current with low-risk dependency updates without requiring manual intervention for every patch release.
+
+After approving, a second job (`deploy-after-merge`) waits for the auto-merge to land and then dispatches `deploy.yml`, so automerged updates reach the live site too.
 
 ---
 
@@ -676,7 +661,7 @@ The following documentation and references cover every technology used in this p
 - [react-scroll on npm](https://www.npmjs.com/package/react-scroll) — Smooth scroll API and options
 - [Heroicons](https://github.com/tailwindlabs/heroicons) — SVG icon library by Tailwind Labs
 - [React Icons](https://react-icons.github.io/react-icons/) — Icon packs for React
-- [gh-pages on npm](https://www.npmjs.com/package/gh-pages) — GitHub Pages deployment utility
+- [Using custom workflows with GitHub Pages](https://docs.github.com/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) — Actions-based Pages deploys
 - [Dependabot Configuration](https://docs.github.com/github/administering-a-repository/configuration-options-for-dependency-updates) — Dependabot `dependabot.yml` reference
 
 ---

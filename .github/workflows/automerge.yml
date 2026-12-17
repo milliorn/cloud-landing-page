@@ -65,3 +65,40 @@ jobs:
         if: steps.decision.outputs.action == 'deny'
         run: |
           gh pr close "$PR_URL" --comment "Auto-closed: ecosystem \`${{ steps.metadata.outputs.package-ecosystem }}\` / update-type \`${{ steps.metadata.outputs.update-type }}\` did not match any allow-list rule. Check dependabot.yml if this is unexpected."
+
+    outputs:
+      action: ${{ steps.decision.outputs.action }}
+
+  # The auto-merge above lands on main as github-actions[bot] via GITHUB_TOKEN,
+  # and GitHub never starts workflows from GITHUB_TOKEN pushes, so deploy.yml's
+  # `on: push` doesn't fire. workflow_dispatch is the documented exception, so
+  # wait for the merge and dispatch the deploy explicitly.
+  deploy-after-merge:
+    needs: review-dependabot-pr
+    if: needs.review-dependabot-pr.outputs.action == 'allow'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      actions: write
+      pull-requests: read
+    env:
+      PR_URL: ${{ github.event.pull_request.html_url }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Wait for merge, then dispatch deploy
+        run: |
+          for _ in $(seq 1 80); do
+            state=$(gh pr view "$PR_URL" --json state -q .state)
+            if [[ "$state" == "MERGED" ]]; then
+              gh workflow run deploy.yml --ref main
+              echo "Merged; dispatched deploy.yml."
+              exit 0
+            fi
+            if [[ "$state" == "CLOSED" ]]; then
+              echo "PR closed without merging; nothing to deploy."
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::notice::PR not merged within ~13 minutes (checks pending or failed); skipping deploy. Run deploy.yml manually once it merges."
