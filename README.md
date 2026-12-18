@@ -25,7 +25,7 @@ The page itself is simple: a single scrolling page with a navbar, hero, about, s
 
 - **Broke a circular import between section barrels and their children** ([#478](https://github.com/milliorn/cloud-landing-page/pull/478)). Hero and Pricing kept their data as pre-built JSX in `index.tsx`, and their sub-components imported it back through `./index`. The data now lives in `heroData.ts` and `pricingData.ts` as plain arrays, and each component maps it to JSX itself.
 - **Turned a broken form into an honest placeholder** ([#481](https://github.com/milliorn/cloud-landing-page/pull/481)). The footer newsletter form posted to `/subscribe`, but GitHub Pages has no backend, so every submit failed. It now prevents submission until a real form service is chosen.
-- **Replaced leftover boilerplate** ([#480](https://github.com/milliorn/cloud-landing-page/pull/480)). The web manifest still said "Create React App Sample", and a preload hint for the hero background was commented out. The manifest now has the real name, and the hero image is preloaded.
+- **Replaced leftover boilerplate** ([#480](https://github.com/milliorn/cloud-landing-page/pull/480)). The web manifest still said "Create React App Sample", and a preload hint for the hero image was commented out. The manifest now has the real name, and the hero image is preloaded on screens 640px and wider, where it is shown.
 - **Removed a workflow that had never worked** ([#488](https://github.com/milliorn/cloud-landing-page/pull/488)). A "rebase cascade" workflow commented `@dependabot rebase` on open PRs after each merge. Dependabot rejected every one of those comments, and its default rebase behavior already covered the job, so the workflow was deleted instead of patched further.
 - **Automated deploys, including after bot merges** ([#526](https://github.com/milliorn/cloud-landing-page/pull/526)). The live site had fallen 14 commits behind `main` because deploys were manual. Deploys now run on every push to `main`. Pushes made with `GITHUB_TOKEN` don't trigger workflows, so Dependabot automerges never fired that push trigger. The automerge workflow now waits for the merge and dispatches the deploy itself.
 - **Type-check before deploying** ([#527](https://github.com/milliorn/cloud-landing-page/pull/527)). PRs can merge against an out-of-date `main`, so the deploy job type-checks and builds the merged result and stops if either fails.
@@ -81,7 +81,7 @@ Each workflow in [`.github/workflows/`](.github/workflows) has a header comment 
 
 ## Lighthouse
 
-All four Lighthouse categories scored 100 when this screenshot was taken.
+All four Lighthouse categories scored 100 in a local run (`localhost:3000`) when this screenshot was taken.
 
 ![Lighthouse scores](public/lighthouse.png)
 
