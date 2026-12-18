@@ -10,10 +10,8 @@ on:
 jobs:
   merge-gatekeeper:
     runs-on: ubuntu-latest
-    # Copilot reviews can take several minutes, and the gatekeeper waits for
-    # every other check, so the job needs room to outlast them. The action's
-    # own timeout stays below the job's so the action, not the runner,
-    # reports the result.
+    # Must stay above the action's default 10m wait so the action, not the
+    # runner, reports the result when a check (e.g. a Copilot review) is slow.
     timeout-minutes: 15
     permissions:
       checks: read
@@ -23,4 +21,3 @@ jobs:
         uses: upsidr/merge-gatekeeper@b4c7f4e9c642b0f8430923df38afdcb6f34a90f4 # v2.1.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          timeout: 12m
