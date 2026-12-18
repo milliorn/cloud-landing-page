@@ -70,7 +70,7 @@ Most sections are a folder with an `index.tsx` root and small sub-components bes
 
 ## CI and deployment
 
-Each workflow in [`.github/workflows/`](.github/workflows) has a header comment explaining it. In short:
+The workflows live in [`.github/workflows/`](.github/workflows). In short:
 
 - **On every PR to `main`:** type-check and build (`ci.yml`), block newly added vulnerable dependencies (`dependency-review.yml`), and give branch protection a single check that waits for the others (`merge-gatekeeper.yml`).
 - **Dependabot:** npm patch/minor and all GitHub Actions updates auto-merge after the required checks pass (`automerge.yml`). npm majors are ignored.
