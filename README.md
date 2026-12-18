@@ -16,7 +16,7 @@ The page itself is simple: a single scrolling page with a navbar, hero, about, s
 - **TypeScript in strict mode**, plus the stricter index-access and optional-property checks (see [`tsconfig.json`](tsconfig.json)). On a project this size they cost little and catch real mistakes.
 - **Tailwind CSS** (3.4, via Create React App's built-in PostCSS) for all styling: no per-component CSS files, plus a small `@layer base` in `src/index.css` for global defaults.
 - **react-scroll** for smooth scrolling between sections. Each link also carries a real `href="#section"`, so the rendered page exposes ordinary fragment links.
-- **Create React App (`react-scripts` 5)** for building. CRA is deprecated and ignores the local `postcss.config.js`, so the Tailwind 4 packages in `devDependencies` aren't used yet. Moving to Vite and Tailwind 4 is tracked in [#505](https://github.com/milliorn/cloud-landing-page/issues/505).
+- **Create React App (`react-scripts` 5)** for building. CRA is deprecated, and moving to Vite and Tailwind 4 is tracked in [#505](https://github.com/milliorn/cloud-landing-page/issues/505).
 - **GitHub Pages** for hosting, deployed by GitHub Actions.
 
 ---
