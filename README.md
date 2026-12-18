@@ -61,10 +61,10 @@ public/             # index.html, manifest, images
 src/
   App.tsx           # composes the sections in page order
   index.css         # Tailwind directives + base-layer defaults
-  components/       # one folder per section, plus small shared pieces
+  components/       # section folders, Platform.tsx, small shared pieces
 ```
 
-Each section is a folder with an `index.tsx` root and small sub-components beside it. Repeated content (stats, service chips, pricing features, footer links) lives in `as const` arrays that the components map over, keyed by a stable field rather than the array index.
+Most sections are a folder with an `index.tsx` root and small sub-components beside it; the simpler Platform section is a single `Platform.tsx`. Repeated content (stats, service chips, pricing features, footer links) lives in `as const` arrays that the components map over, keyed by a stable field rather than the array index.
 
 ---
 
