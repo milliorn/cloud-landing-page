@@ -72,7 +72,7 @@ Each section is a folder with an `index.tsx` root and small sub-components besid
 
 Each workflow in [`.github/workflows/`](.github/workflows) has a header comment explaining it. In short:
 
-- **On every PR:** type-check and build (`ci.yml`), block newly added vulnerable dependencies (`dependency-review.yml`), and give branch protection a single check that waits for the others (`merge-gatekeeper.yml`).
+- **On every PR to `main`:** type-check and build (`ci.yml`), block newly added vulnerable dependencies (`dependency-review.yml`), and give branch protection a single check that waits for the others (`merge-gatekeeper.yml`).
 - **Dependabot:** npm patch/minor and all GitHub Actions updates auto-merge after the required checks pass (`automerge.yml`). npm majors are ignored.
 - **Deploy:** every push to `main` builds and publishes to Pages (`deploy.yml`). To redeploy without a commit, run `gh workflow run deploy.yml`.
 - If you fork the repo, update `homepage` in `package.json` (CRA uses it as the asset base path) and set **Settings → Pages → Source** to **GitHub Actions**.
