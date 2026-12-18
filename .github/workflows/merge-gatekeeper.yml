@@ -10,7 +10,9 @@ on:
 jobs:
   merge-gatekeeper:
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    # Must stay above the action's default 10m wait so the action, not the
+    # runner, reports the result when a check (e.g. a Copilot review) is slow.
+    timeout-minutes: 15
     permissions:
       checks: read
       statuses: read
