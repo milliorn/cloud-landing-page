@@ -21,3 +21,6 @@ jobs:
         uses: upsidr/merge-gatekeeper@b4c7f4e9c642b0f8430923df38afdcb6f34a90f4 # v2.1.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
+          # This automerge.yml job waits for the PR to merge, so waiting for it
+          # here would deadlock every automerged Dependabot PR.
+          ignored: deploy-after-merge
